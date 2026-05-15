@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista de Compras</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(180deg,#fff1df,#ffb36b);
+  color:#3b210b;
+}
+
+.container{
+  max-width:460px;
+  margin:auto;
+  padding:24px;
+  min-height:100vh;
+}
+
+.logo{
+  text-align:center;
+  font-size:55px;
+  margin-top:18px;
+}
+
+h1,h2{
+  text-align:center;
+  color:#d85c00;
+}
+
+.sub{
+  text-align:center;
+  color:#7a3b00;
+  font-weight:bold;
+}
+
+.card{
+  background:rgba(255,255,255,.88);
+  border-radius:28px;
+  padding:20px;
+  margin:18px 0;
+  box-shadow:0 12px 30px rgba(216,92,0,.22);
+  border:1px solid rgba(255,255,255,.9);
+}
+
+label{
+  display:block;
+  margin-top:12px;
+  font-weight:bold;
+  color:#8a4300;
+}
+
+input,select{
+  width:100%;
+  padding:14px;
+  margin-top:7px;
+  border-radius:16px;
+  border:1px solid #ff9d3d;
+  background:#fffaf4;
+  font-size:15px;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  margin-top:15px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn-orange{
+  background:linear-gradient(135deg,#ff7a00,#ffae42,#ffd28a);
+  color:white;
+  box-shadow:0 8px 22px rgba(255,122,0,.35);
+}
+
+.btn-light{
+  background:#fff4e8;
+  color:#d85c00;
+  border:1px solid #ff9d3d;
+}
+
+.resumo{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.box-resumo{
+  background:#fff4e8;
+  padding:14px;
+  border-radius:18px;
+  text-align:center;
+  border:1px solid #ffd0a0;
+}
+
+.valor{
+  font-size:21px;
+  font-weight:bold;
+  color:#d85c00;
+}
+
+.item{
+  background:#fffaf4;
+  padding:14px;
+  border-radius:18px;
+  margin-top:10px;
+  border-left:6px solid #ff7a00;
+}
+
+.comprado{
+  opacity:.55;
+  text-decoration:line-through;
+}
+
+.categoria{
+  margin-top:18px;
+  padding:10px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#ff7a00,#ffb347);
+  color:white;
+  text-align:center;
+  font-weight:bold;
+}
+
+.delete{
+  background:#d94b00;
+  color:white;
+  padding:10px;
+}
+
+footer{
+  text-align:center;
+  font-size:12px;
+  color:#8a4300;
+  margin-top:20px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">🍊</div>
+  <h1>Lista de Compras</h1>
+  <p class="sub">Organize o que falta, quanto gastou e quando comprou 🛒</p>
+
+  <div class="card">
+    <h2>Resumo</h2>
+
+    <div class="resumo">
+      <div class="box-resumo">
+        <div>Total</div>
+        <div class="valor" id="total">R$0,00</div>
+      </div>
+
+      <div class="box-resumo">
+        <div>Itens</div>
+        <div class="valor" id="qtdItens">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Adicionar item</h2>
+
+    <label>Nome do item</label>
+    <input type="text" id="nome" placeholder="Ex: arroz, detergente, leite...">
+
+    <label>Categoria</label>
+    <select id="categoria">
+      <option>🍞 Comida</option>
+      <option>🍬 Doces</option>
+      <option>🧴 Limpeza</option>
+      <option>🧻 Higiene</option>
+      <option>🍼 Crianças</option>
+      <option>🥤 Bebidas</option>
+      <option>📦 Outros</option>
+    </select>
+
+    <label>Quantidade</label>
+    <input type="number" id="quantidade" placeholder="Ex: 2" value="1">
+
+    <label>Preço unitário</label>
+    <input type="number" id="preco" placeholder="Ex: 12.50">
+
+    <label>Data da compra</label>
+    <input type="date" id="data">
+
+    <button class="btn-orange" onclick="adicionarItem()">Adicionar na lista ✨</button>
+  </div>
+
+  <div class="card">
+    <h2>Tá faltando em casa</h2>
+
+    <label>Anotar item faltando</label>
+    <input type="text" id="faltandoInput" placeholder="Ex: sabão em pó">
+
+    <button class="btn-orange" onclick="adicionarFaltando()">Anotar que está faltando</button>
+
+    <div id="listaFaltando"></div>
+  </div>
+
+  <div class="card">
+    <h2>Minha lista</h2>
+    <div id="listaCompras"></div>
+  </div>
+
+  <footer>Lista de Compras 🍊✨</footer>
+
+</div>
+
+<script>
+let compras = JSON.parse(localStorage.getItem("comprasLaranja")) || [];
+let faltando = JSON.parse(localStorage.getItem("faltandoLaranja")) || [];
+
+function dinheiro(v){
+  return Number(v).toLocaleString("pt-BR", {
+    style:"currency",
+    currency:"BRL"
+  });
+}
+
+function salvar(){
+  localStorage.setItem("comprasLaranja", JSON.stringify(compras));
+  localStorage.setItem("faltandoLaranja", JSON.stringify(faltando));
+}
+
+function adicionarItem(){
+  let nome = document.getElementById("nome").value;
+  let categoria = document.getElementById("categoria").value;
+  let quantidade = Number(document.getElementById("quantidade").value) || 1;
+  let preco = Number(document.getElementById("preco").value) || 0;
+  let data = document.getElementById("data").value;
+
+  if(!nome){
+    alert("Digite o nome do item.");
+    return;
+  }
+
+  compras.push({
+    nome,
+    categoria,
+    quantidade,
+    preco,
+    data,
+    comprado:false
+  });
+
+  salvar();
+
+  document.getElementById("nome").value = "";
+  document.getElementById("quantidade").value = 1;
+  document.getElementById("preco").value = "";
+  document.getElementById("data").value = "";
+
+  atualizar();
+}
+
+function adicionarFaltando(){
+  let item = document.getElementById("faltandoInput").value;
+
+  if(!item){
+    alert("Digite o que está faltando.");
+    return;
+  }
+
+  faltando.push(item);
+  salvar();
+
+  document.getElementById("faltandoInput").value = "";
+
+  atualizar();
+}
+
+function removerFaltando(index){
+  faltando.splice(index,1);
+  salvar();
+  atualizar();
+}
+
+function marcarComprado(index){
+  compras[index].comprado = !compras[index].comprado;
+  salvar();
+  atualizar();
+}
+
+function excluirItem(index){
+  if(confirm("Excluir esse item?")){
+    compras.splice(index,1);
+    salvar();
+    atualizar();
+  }
+}
+
+function atualizarResumo(){
+  let total = compras.reduce((s,item)=>s + (item.preco * item.quantidade),0);
+
+  document.getElementById("total").innerText = dinheiro(total);
+  document.getElementById("qtdItens").innerText = compras.length;
+}
+
+function atualizarFaltando(){
+  let lista = document.getElementById("listaFaltando");
+  lista.innerHTML = "";
+
+  if(faltando.length === 0){
+    lista.innerHTML = "<p style='text-align:center;color:#8a4300;'>Nada anotado ainda.</p>";
+    return;
+  }
+
+  faltando.forEach((item,index)=>{
+    lista.innerHTML += `
+      <div class="item">
+        ⚠️ ${item}
+        <button class="delete" onclick="removerFaltando(${index})">Remover</button>
+      </div>
+    `;
+  });
+}
+
+function atualizarCompras(){
+  let lista = document.getElementById("listaCompras");
+  lista.innerHTML = "";
+
+  if(compras.length === 0){
+    lista.innerHTML = "<p style='text-align:center;color:#8a4300;'>Sua lista está vazia.</p>";
+    return;
+  }
+
+  let agrupadas = {};
+
+  compras.forEach((item,index)=>{
+    if(!agrupadas[item.categoria]){
+      agrupadas[item.categoria] = [];
+    }
+
+    agrupadas[item.categoria].push({...item,index});
+  });
+
+  Object.keys(agrupadas).forEach(categoria=>{
+    lista.innerHTML += `<div class="categoria">${categoria}</div>`;
+
+    agrupadas[categoria].forEach(item=>{
+      lista.innerHTML += `
+        <div class="item ${item.comprado ? "comprado" : ""}">
+          <strong>${item.nome}</strong><br>
+          Quantidade: ${item.quantidade}<br>
+          Preço unitário: ${dinheiro(item.preco)}<br>
+          Total: ${dinheiro(item.preco * item.quantidade)}<br>
+          Data: ${item.data || "Sem data"}
+
+          <button class="btn-light" onclick="marcarComprado(${item.index})">
+            ${item.comprado ? "Desmarcar" : "Marcar como comprado"}
+          </button>
+
+          <button class="delete" onclick="excluirItem(${item.index})">Excluir</button>
+        </div>
+      `;
+    });
+  });
+}
+
+function atualizar(){
+  atualizarResumo();
+  atualizarFaltando();
+  atualizarCompras();
+}
+
+atualizar();
+</script>
+
+</body>
+</html>
