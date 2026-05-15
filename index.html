@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lista de Compras</title>
+<title>Mercado Anotar</title>
 
 <style>
 *{box-sizing:border-box}
@@ -11,21 +11,32 @@
 body{
   margin:0;
   font-family:Arial,sans-serif;
-  background:linear-gradient(180deg,#fff1df,#ffb36b);
+  background:linear-gradient(180deg,#fff3e4,#ffad5c);
   color:#3b210b;
 }
 
-.container{
-  max-width:460px;
-  margin:auto;
-  padding:24px;
+.hidden{display:none}
+
+.tela-inicial{
   min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+
+.box-inicial{
+  width:100%;
+  max-width:420px;
+  background:rgba(255,255,255,.9);
+  border-radius:34px;
+  padding:38px 25px;
+  text-align:center;
+  box-shadow:0 16px 35px rgba(255,122,0,.25);
 }
 
 .logo{
-  text-align:center;
-  font-size:55px;
-  margin-top:18px;
+  font-size:65px;
 }
 
 h1,h2{
@@ -39,13 +50,43 @@ h1,h2{
   font-weight:bold;
 }
 
+button{
+  border:none;
+  border-radius:18px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn-orange{
+  width:100%;
+  padding:16px;
+  margin-top:15px;
+  background:linear-gradient(135deg,#ff7a00,#ffb347,#ffd08a);
+  color:white;
+  font-size:17px;
+  box-shadow:0 8px 22px rgba(255,122,0,.35);
+}
+
+.btn-light{
+  background:#fff4e8;
+  color:#d85c00;
+  border:1px solid #ff9d3d;
+  padding:9px 10px;
+}
+
+.container{
+  max-width:460px;
+  margin:auto;
+  padding:22px;
+  min-height:100vh;
+}
+
 .card{
-  background:rgba(255,255,255,.88);
-  border-radius:28px;
-  padding:20px;
-  margin:18px 0;
-  box-shadow:0 12px 30px rgba(216,92,0,.22);
-  border:1px solid rgba(255,255,255,.9);
+  background:rgba(255,255,255,.9);
+  border-radius:26px;
+  padding:19px;
+  margin:16px 0;
+  box-shadow:0 10px 25px rgba(216,92,0,.18);
 }
 
 label{
@@ -57,84 +98,97 @@ label{
 
 input,select{
   width:100%;
-  padding:14px;
+  padding:13px;
   margin-top:7px;
-  border-radius:16px;
+  border-radius:15px;
   border:1px solid #ff9d3d;
   background:#fffaf4;
   font-size:15px;
 }
 
-button{
-  width:100%;
-  padding:15px;
-  margin-top:15px;
-  border:none;
-  border-radius:20px;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.btn-orange{
-  background:linear-gradient(135deg,#ff7a00,#ffae42,#ffd28a);
-  color:white;
-  box-shadow:0 8px 22px rgba(255,122,0,.35);
-}
-
-.btn-light{
-  background:#fff4e8;
-  color:#d85c00;
-  border:1px solid #ff9d3d;
-}
-
 .resumo{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:12px;
+  gap:10px;
 }
 
 .box-resumo{
   background:#fff4e8;
-  padding:14px;
-  border-radius:18px;
+  padding:13px;
+  border-radius:16px;
   text-align:center;
   border:1px solid #ffd0a0;
 }
 
 .valor{
-  font-size:21px;
+  font-size:20px;
   font-weight:bold;
   color:#d85c00;
 }
 
-.item{
-  background:#fffaf4;
-  padding:14px;
-  border-radius:18px;
-  margin-top:10px;
-  border-left:6px solid #ff7a00;
-}
-
-.comprado{
-  opacity:.55;
-  text-decoration:line-through;
-}
-
 .categoria{
   margin-top:18px;
-  padding:10px;
-  border-radius:16px;
+  padding:9px;
+  border-radius:14px;
   background:linear-gradient(135deg,#ff7a00,#ffb347);
   color:white;
   text-align:center;
   font-weight:bold;
 }
 
+.linha{
+  display:grid;
+  grid-template-columns:34px 1fr 70px 38px;
+  gap:8px;
+  align-items:center;
+  background:#fffaf4;
+  border-bottom:1px solid #ffd0a0;
+  padding:10px 4px;
+}
+
+.linha.comprado{
+  opacity:.55;
+  text-decoration:line-through;
+}
+
+.check{
+  width:24px;
+  height:24px;
+}
+
+.nome-item{
+  font-weight:bold;
+  color:#5a2a00;
+}
+
+.info{
+  font-size:12px;
+  color:#8a4300;
+  margin-top:3px;
+}
+
+.preco-editavel{
+  padding:8px;
+  border-radius:10px;
+  font-size:13px;
+}
+
 .delete{
   background:#d94b00;
   color:white;
+  border-radius:10px;
+  padding:8px;
+}
+
+.faltando-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#fffaf4;
   padding:10px;
+  border-radius:14px;
+  margin-top:8px;
+  border-left:5px solid #ff7a00;
 }
 
 footer{
@@ -149,21 +203,29 @@ footer{
 
 <body>
 
-<div class="container">
+<div class="tela-inicial" id="inicio">
+  <div class="box-inicial">
+    <div class="logo">🍊</div>
+    <h1>Mercado Anotar</h1>
+    <p class="sub">Sua lista de compras organizada, prática e bonita 🛒✨</p>
+    <button class="btn-orange" onclick="abrirApp()">Abrir lista</button>
+    <p class="sub">Clique para começar</p>
+  </div>
+</div>
 
-  <div class="logo">🍊</div>
+<div class="container hidden" id="app">
+
+  <div class="logo" style="text-align:center;">🍊</div>
   <h1>Lista de Compras</h1>
-  <p class="sub">Organize o que falta, quanto gastou e quando comprou 🛒</p>
+  <p class="sub">Anote, marque no carrinho e ajuste o preço no mercado</p>
 
   <div class="card">
     <h2>Resumo</h2>
-
     <div class="resumo">
       <div class="box-resumo">
         <div>Total</div>
         <div class="valor" id="total">R$0,00</div>
       </div>
-
       <div class="box-resumo">
         <div>Itens</div>
         <div class="valor" id="qtdItens">0</div>
@@ -175,7 +237,7 @@ footer{
     <h2>Adicionar item</h2>
 
     <label>Nome do item</label>
-    <input type="text" id="nome" placeholder="Ex: arroz, detergente, leite...">
+    <input type="text" id="nome" placeholder="Ex: arroz, leite, detergente">
 
     <label>Categoria</label>
     <select id="categoria">
@@ -189,7 +251,7 @@ footer{
     </select>
 
     <label>Quantidade</label>
-    <input type="number" id="quantidade" placeholder="Ex: 2" value="1">
+    <input type="number" id="quantidade" value="1">
 
     <label>Preço unitário</label>
     <input type="number" id="preco" placeholder="Ex: 12.50">
@@ -216,13 +278,18 @@ footer{
     <div id="listaCompras"></div>
   </div>
 
-  <footer>Lista de Compras 🍊✨</footer>
+  <footer>Mercado Anotar 🍊✨</footer>
 
 </div>
 
 <script>
 let compras = JSON.parse(localStorage.getItem("comprasLaranja")) || [];
 let faltando = JSON.parse(localStorage.getItem("faltandoLaranja")) || [];
+
+function abrirApp(){
+  document.getElementById("inicio").style.display="none";
+  document.getElementById("app").classList.remove("hidden");
+}
 
 function dinheiro(v){
   return Number(v).toLocaleString("pt-BR", {
@@ -248,21 +315,13 @@ function adicionarItem(){
     return;
   }
 
-  compras.push({
-    nome,
-    categoria,
-    quantidade,
-    preco,
-    data,
-    comprado:false
-  });
-
+  compras.push({nome,categoria,quantidade,preco,data,comprado:false});
   salvar();
 
-  document.getElementById("nome").value = "";
-  document.getElementById("quantidade").value = 1;
-  document.getElementById("preco").value = "";
-  document.getElementById("data").value = "";
+  document.getElementById("nome").value="";
+  document.getElementById("quantidade").value=1;
+  document.getElementById("preco").value="";
+  document.getElementById("data").value="";
 
   atualizar();
 }
@@ -276,10 +335,8 @@ function adicionarFaltando(){
   }
 
   faltando.push(item);
+  document.getElementById("faltandoInput").value="";
   salvar();
-
-  document.getElementById("faltandoInput").value = "";
-
   atualizar();
 }
 
@@ -295,6 +352,12 @@ function marcarComprado(index){
   atualizar();
 }
 
+function editarPreco(index, valor){
+  compras[index].preco = Number(valor) || 0;
+  salvar();
+  atualizarResumo();
+}
+
 function excluirItem(index){
   if(confirm("Excluir esse item?")){
     compras.splice(index,1);
@@ -305,7 +368,6 @@ function excluirItem(index){
 
 function atualizarResumo(){
   let total = compras.reduce((s,item)=>s + (item.preco * item.quantidade),0);
-
   document.getElementById("total").innerText = dinheiro(total);
   document.getElementById("qtdItens").innerText = compras.length;
 }
@@ -321,9 +383,9 @@ function atualizarFaltando(){
 
   faltando.forEach((item,index)=>{
     lista.innerHTML += `
-      <div class="item">
-        ⚠️ ${item}
-        <button class="delete" onclick="removerFaltando(${index})">Remover</button>
+      <div class="faltando-item">
+        <span>⚠️ ${item}</span>
+        <button class="delete" onclick="removerFaltando(${index})">x</button>
       </div>
     `;
   });
@@ -344,7 +406,6 @@ function atualizarCompras(){
     if(!agrupadas[item.categoria]){
       agrupadas[item.categoria] = [];
     }
-
     agrupadas[item.categoria].push({...item,index});
   });
 
@@ -353,18 +414,17 @@ function atualizarCompras(){
 
     agrupadas[categoria].forEach(item=>{
       lista.innerHTML += `
-        <div class="item ${item.comprado ? "comprado" : ""}">
-          <strong>${item.nome}</strong><br>
-          Quantidade: ${item.quantidade}<br>
-          Preço unitário: ${dinheiro(item.preco)}<br>
-          Total: ${dinheiro(item.preco * item.quantidade)}<br>
-          Data: ${item.data || "Sem data"}
+        <div class="linha ${item.comprado ? "comprado" : ""}">
+          <input class="check" type="checkbox" ${item.comprado ? "checked" : ""} onchange="marcarComprado(${item.index})">
 
-          <button class="btn-light" onclick="marcarComprado(${item.index})">
-            ${item.comprado ? "Desmarcar" : "Marcar como comprado"}
-          </button>
+          <div>
+            <div class="nome-item">${item.nome}</div>
+            <div class="info">Qtd: ${item.quantidade} | Total: ${dinheiro(item.preco * item.quantidade)} | ${item.data || "Sem data"}</div>
+          </div>
 
-          <button class="delete" onclick="excluirItem(${item.index})">Excluir</button>
+          <input class="preco-editavel" type="number" value="${item.preco}" onchange="editarPreco(${item.index}, this.value)">
+
+          <button class="delete" onclick="excluirItem(${item.index})">x</button>
         </div>
       `;
     });
