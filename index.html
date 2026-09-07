@@ -3,441 +3,1515 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mercado Anotar</title>
+<title>MercadoAnotar</title>
 
 <style>
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial,sans-serif;
+}
 
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:linear-gradient(180deg,#fff3e4,#ffad5c);
-  color:#3b210b;
-}
-
-.hidden{display:none}
-
-.tela-inicial{
+  background:#fffaf5;
+  color:#4b3429;
   min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
 }
 
-.box-inicial{
+header{
+  background:linear-gradient(135deg,#fff,#f8eadb);
+  padding:24px 18px 20px;
+  text-align:center;
+  border-bottom:1px solid #ead7c5;
+}
+
+header h1{
+  font-size:28px;
+  color:#8a5a35;
+}
+
+header p{
+  margin-top:6px;
+  color:#987b68;
+  font-size:14px;
+}
+
+.container{
   width:100%;
-  max-width:420px;
-  background:rgba(255,255,255,.9);
-  border-radius:34px;
-  padding:38px 25px;
-  text-align:center;
-  box-shadow:0 16px 35px rgba(255,122,0,.25);
+  max-width:600px;
+  margin:auto;
+  padding:18px;
 }
 
-.logo{
-  font-size:65px;
+.hidden{
+  display:none!important;
 }
 
-h1,h2{
-  text-align:center;
-  color:#d85c00;
+.card{
+  background:white;
+  border:1px solid #eadbcd;
+  border-radius:20px;
+  padding:18px;
+  margin-bottom:15px;
+  box-shadow:0 6px 20px rgba(120,80,40,.07);
 }
 
-.sub{
+.card h2{
+  color:#80502f;
+  font-size:20px;
+  margin-bottom:6px;
+}
+
+.card p{
+  color:#987b68;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.home-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:18px;
+}
+
+.home-card{
+  background:white;
+  border:1px solid #eadbcd;
+  border-radius:22px;
+  padding:20px 14px;
   text-align:center;
-  color:#7a3b00;
-  font-weight:bold;
+  box-shadow:0 6px 20px rgba(120,80,40,.07);
+  cursor:pointer;
+  transition:.2s;
+}
+
+.home-card:active{
+  transform:scale(.97);
+}
+
+.home-card .icon{
+  font-size:34px;
+  margin-bottom:8px;
+}
+
+.home-card strong{
+  display:block;
+  color:#75462a;
+  font-size:16px;
+}
+
+.home-card span{
+  display:block;
+  margin-top:5px;
+  color:#a08370;
+  font-size:12px;
 }
 
 button{
   border:none;
-  border-radius:18px;
+  border-radius:14px;
+  padding:12px 16px;
   font-weight:bold;
   cursor:pointer;
 }
 
-.btn-orange{
-  width:100%;
-  padding:16px;
-  margin-top:15px;
-  background:linear-gradient(135deg,#ff7a00,#ffb347,#ffd08a);
+.btn{
+  background:#8a5a35;
   color:white;
-  font-size:17px;
-  box-shadow:0 8px 22px rgba(255,122,0,.35);
+  width:100%;
+  margin-top:10px;
 }
 
 .btn-light{
-  background:#fff4e8;
-  color:#d85c00;
-  border:1px solid #ff9d3d;
-  padding:9px 10px;
+  background:#f5e8dc;
+  color:#75462a;
 }
 
-.container{
-  max-width:460px;
-  margin:auto;
-  padding:22px;
-  min-height:100vh;
+.back{
+  background:#f2e5d9;
+  color:#75462a;
+  margin-bottom:15px;
 }
 
-.card{
-  background:rgba(255,255,255,.9);
-  border-radius:26px;
-  padding:19px;
-  margin:16px 0;
-  box-shadow:0 10px 25px rgba(216,92,0,.18);
-}
-
-label{
-  display:block;
-  margin-top:12px;
-  font-weight:bold;
-  color:#8a4300;
-}
-
-input,select{
-  width:100%;
-  padding:13px;
-  margin-top:7px;
-  border-radius:15px;
-  border:1px solid #ff9d3d;
-  background:#fffaf4;
-  font-size:15px;
-}
-
-.resumo{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-
-.box-resumo{
-  background:#fff4e8;
-  padding:13px;
-  border-radius:16px;
-  text-align:center;
-  border:1px solid #ffd0a0;
-}
-
-.valor{
-  font-size:20px;
-  font-weight:bold;
-  color:#d85c00;
-}
-
-.categoria{
-  margin-top:18px;
-  padding:9px;
-  border-radius:14px;
-  background:linear-gradient(135deg,#ff7a00,#ffb347);
-  color:white;
-  text-align:center;
-  font-weight:bold;
-}
-
-.linha{
-  display:grid;
-  grid-template-columns:34px 1fr 70px 38px;
+.tabs{
+  display:flex;
   gap:8px;
-  align-items:center;
-  background:#fffaf4;
-  border-bottom:1px solid #ffd0a0;
-  padding:10px 4px;
+  margin-bottom:15px;
 }
 
-.linha.comprado{
-  opacity:.55;
-  text-decoration:line-through;
+.tabs button{
+  flex:1;
+  background:#f4e8dc;
+  color:#795037;
 }
 
-.check{
-  width:24px;
-  height:24px;
+.tabs button.active{
+  background:#8a5a35;
+  color:white;
 }
 
-.nome-item{
+.category{
+  margin-top:20px;
+}
+
+.category-title{
   font-weight:bold;
-  color:#5a2a00;
+  color:#8a5a35;
+  margin-bottom:8px;
+  font-size:14px;
 }
 
-.info{
-  font-size:12px;
-  color:#8a4300;
-  margin-top:3px;
+.product{
+  background:#fffdfb;
+  border:1px solid #eee0d3;
+  border-radius:15px;
+  padding:12px;
+  margin-bottom:9px;
 }
 
-.preco-editavel{
-  padding:8px;
+.product-top{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.product-top label{
+  flex:1;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.product input[type="checkbox"]{
+  width:20px;
+  height:20px;
+  accent-color:#8a5a35;
+}
+
+.stock-row,
+.buy-row{
+  display:flex;
+  gap:7px;
+  margin-top:8px;
+}
+
+.stock-row input,
+.buy-row input{
+  width:100%;
+  padding:9px;
+  border:1px solid #dfcfc0;
   border-radius:10px;
-  font-size:13px;
+  outline:none;
+  background:white;
+}
+
+.stock-row span,
+.buy-row span{
+  font-size:11px;
+  color:#9b7d68;
+  align-self:center;
+  white-space:nowrap;
+}
+
+.price{
+  max-width:110px;
+}
+
+.qty{
+  max-width:90px;
+}
+
+input[type="text"],
+input[type="number"]{
+  font-size:14px;
+}
+
+.add-box{
+  display:flex;
+  gap:8px;
+  margin-top:15px;
+}
+
+.add-box input{
+  flex:1;
+  padding:12px;
+  border:1px solid #dfcfc0;
+  border-radius:12px;
+  outline:none;
+}
+
+.add-box button{
+  background:#8a5a35;
+  color:white;
+}
+
+.reminder{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  border:1px solid #eadbcd;
+  border-radius:14px;
+  margin-bottom:8px;
+  background:white;
+}
+
+.reminder span{
+  flex:1;
+  font-size:14px;
+}
+
+.reminder.done span{
+  text-decoration:line-through;
+  opacity:.5;
 }
 
 .delete{
-  background:#d94b00;
-  color:white;
-  border-radius:10px;
-  padding:8px;
+  background:#f7e4e4;
+  color:#a34b4b;
+  padding:8px 10px;
 }
 
-.faltando-item{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:#fffaf4;
-  padding:10px;
-  border-radius:14px;
-  margin-top:8px;
-  border-left:5px solid #ff7a00;
+.history-item{
+  padding:14px;
+  border:1px solid #eadbcd;
+  border-radius:15px;
+  margin-bottom:10px;
+  background:white;
 }
 
-footer{
+.history-item strong{
+  color:#80502f;
+}
+
+.history-item small{
+  color:#987b68;
+  display:block;
+  margin-top:4px;
+}
+
+.total-box{
+  background:#f8eadc;
+  border-radius:16px;
+  padding:15px;
+  margin-top:15px;
   text-align:center;
-  font-size:12px;
-  color:#8a4300;
-  margin-top:20px;
-  font-weight:bold;
+}
+
+.total-box strong{
+  color:#75462a;
+  font-size:21px;
+}
+
+.empty{
+  text-align:center;
+  padding:30px 10px;
+  color:#a08370;
+}
+
+.notice{
+  background:#fff4df;
+  border:1px solid #f0d5a8;
+  color:#87643f;
+  padding:12px;
+  border-radius:14px;
+  margin-bottom:15px;
+  font-size:13px;
+  line-height:1.5;
+}
+
+@media(max-width:430px){
+  .home-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .stock-row,
+  .buy-row{
+    flex-wrap:wrap;
+  }
+
+  .price{
+    max-width:none;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="tela-inicial" id="inicio">
-  <div class="box-inicial">
-    <div class="logo">🍊</div>
-    <h1>Mercado Anotar</h1>
-    <p class="sub">Sua lista de compras organizada, prática e bonita 🛒✨</p>
-    <button class="btn-orange" onclick="abrirApp()">Abrir lista</button>
-    <p class="sub">Clique para começar</p>
-  </div>
-</div>
+<header>
+  <h1>🛒 MercadoAnotar</h1>
+  <p>Organize suas compras sem esquecer nada</p>
+</header>
 
-<div class="container hidden" id="app">
+<div class="container">
 
-  <div class="logo" style="text-align:center;">🍊</div>
-  <h1>Lista de Compras</h1>
-  <p class="sub">Anote, marque no carrinho e ajuste o preço no mercado</p>
+  <!-- INÍCIO -->
+  <section id="home">
 
-  <div class="card">
-    <h2>Resumo</h2>
-    <div class="resumo">
-      <div class="box-resumo">
-        <div>Total</div>
-        <div class="valor" id="total">R$0,00</div>
+    <div class="card">
+      <h2>Minha lista de compras</h2>
+      <p>
+        Controle o que você já tem em casa, o que precisa comprar
+        e os lembretes para não esquecer nada.
+      </p>
+    </div>
+
+    <div class="home-grid">
+
+      <div class="home-card" onclick="openPage('mercado')">
+        <div class="icon">🛒</div>
+        <strong>Mercado</strong>
+        <span>Compras do mês</span>
       </div>
-      <div class="box-resumo">
-        <div>Itens</div>
-        <div class="valor" id="qtdItens">0</div>
+
+      <div class="home-card" onclick="openPage('hortifruti')">
+        <div class="icon">🍎</div>
+        <strong>Hortifruti</strong>
+        <span>Frutas e verduras</span>
+      </div>
+
+      <div class="home-card" onclick="openPage('lembretes')">
+        <div class="icon">📝</div>
+        <strong>Não esqueça</strong>
+        <span>Lembretes temporários</span>
+      </div>
+
+      <div class="home-card" onclick="openPage('historico')">
+        <div class="icon">📚</div>
+        <strong>Histórico</strong>
+        <span>Compras anteriores</span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MERCADO -->
+  <section id="mercado" class="hidden">
+
+    <button class="back" onclick="openPage('home')">← Voltar</button>
+
+    <div class="card">
+      <h2>🛒 Mercado</h2>
+      <p>Compra principal do mês.</p>
+    </div>
+
+    <div class="tabs">
+      <button id="marketStockBtn" class="active" onclick="showMarketMode('estoque')">
+        Já tem
+      </button>
+
+      <button id="marketBuyBtn" onclick="showMarketMode('comprar')">
+        Comprar
+      </button>
+    </div>
+
+    <div id="marketContent"></div>
+
+  </section>
+
+
+  <!-- HORTIFRUTI -->
+  <section id="hortifruti" class="hidden">
+
+    <button class="back" onclick="openPage('home')">← Voltar</button>
+
+    <div class="card">
+      <h2>🍎 Hortifruti</h2>
+      <p>
+        Frutas, verduras e legumes.
+        Você pode fazer a compra uma vez por mês ou a cada 15 dias.
+      </p>
+    </div>
+
+    <div class="tabs">
+      <button id="hortiStockBtn" class="active" onclick="showHortiMode('estoque')">
+        Já tem
+      </button>
+
+      <button id="hortiBuyBtn" onclick="showHortiMode('comprar')">
+        Comprar
+      </button>
+    </div>
+
+    <div id="hortiContent"></div>
+
+  </section>
+
+
+  <!-- NÃO ESQUEÇA -->
+  <section id="lembretes" class="hidden">
+
+    <button class="back" onclick="openPage('home')">← Voltar</button>
+
+    <div class="card">
+      <h2>📝 Não esqueça</h2>
+
+      <p>
+        Anote aqui coisas que surgirem durante os dias antes da compra.
+        Esses lembretes são temporários.
+      </p>
+
+      <div class="add-box">
+        <input
+          id="reminderInput"
+          type="text"
+          placeholder="Ex: Comprar macarrão para domingo"
+        >
+
+        <button onclick="addReminder()">Adicionar</button>
       </div>
     </div>
-  </div>
 
-  <div class="card">
-    <h2>Adicionar item</h2>
+    <div id="remindersList"></div>
 
-    <label>Nome do item</label>
-    <input type="text" id="nome" placeholder="Ex: arroz, leite, detergente">
+  </section>
 
-    <label>Categoria</label>
-    <select id="categoria">
-      <option>🍞 Comida</option>
-      <option>🍬 Doces</option>
-      <option>🧴 Limpeza</option>
-      <option>🧻 Higiene</option>
-      <option>🍼 Crianças</option>
-      <option>🥤 Bebidas</option>
-      <option>📦 Outros</option>
-    </select>
 
-    <label>Quantidade</label>
-    <input type="number" id="quantidade" value="1">
+  <!-- HISTÓRICO -->
+  <section id="historico" class="hidden">
 
-    <label>Preço unitário</label>
-    <input type="number" id="preco" placeholder="Ex: 12.50">
+    <button class="back" onclick="openPage('home')">← Voltar</button>
 
-    <label>Data da compra</label>
-    <input type="date" id="data">
+    <div class="card">
+      <h2>📚 Histórico</h2>
+      <p>Veja suas compras anteriores.</p>
+    </div>
 
-    <button class="btn-orange" onclick="adicionarItem()">Adicionar na lista ✨</button>
-  </div>
+    <div id="historyList"></div>
 
-  <div class="card">
-    <h2>Tá faltando em casa</h2>
-
-    <label>Anotar item faltando</label>
-    <input type="text" id="faltandoInput" placeholder="Ex: sabão em pó">
-
-    <button class="btn-orange" onclick="adicionarFaltando()">Anotar que está faltando</button>
-
-    <div id="listaFaltando"></div>
-  </div>
-
-  <div class="card">
-    <h2>Minha lista</h2>
-    <div id="listaCompras"></div>
-  </div>
-
-  <footer>Mercado Anotar 🍊✨</footer>
+  </section>
 
 </div>
 
+
 <script>
-let compras = JSON.parse(localStorage.getItem("comprasLaranja")) || [];
-let faltando = JSON.parse(localStorage.getItem("faltandoLaranja")) || [];
 
-function abrirApp(){
-  document.getElementById("inicio").style.display="none";
-  document.getElementById("app").classList.remove("hidden");
-}
+const MARKET = [
 
-function dinheiro(v){
-  return Number(v).toLocaleString("pt-BR", {
-    style:"currency",
-    currency:"BRL"
-  });
-}
+  {
+    name:"Mercearia",
+    products:[
+      "Arroz",
+      "Feijão",
+      "Macarrão",
+      "Óleo",
+      "Açúcar",
+      "Sal",
+      "Molho de tomate",
+      "Azeitona",
+      "Sardinha",
+      "Cuscuz",
+      "Chá",
+      "Milho",
+      "Temperos",
+      "Farinha de trigo",
+      "Farinha de rosca",
+      "Fubá",
+      "Miojo",
+      "Café",
+      "Coador"
+    ]
+  },
 
-function salvar(){
-  localStorage.setItem("comprasLaranja", JSON.stringify(compras));
-  localStorage.setItem("faltandoLaranja", JSON.stringify(faltando));
-}
+  {
+    name:"Bebidas",
+    products:[
+      "Suco",
+      "Leite",
+      "Tody",
+      "Todinho",
+      "Refrigerante zero",
+      "Energético"
+    ]
+  },
 
-function adicionarItem(){
-  let nome = document.getElementById("nome").value;
-  let categoria = document.getElementById("categoria").value;
-  let quantidade = Number(document.getElementById("quantidade").value) || 1;
-  let preco = Number(document.getElementById("preco").value) || 0;
-  let data = document.getElementById("data").value;
+  {
+    name:"Carnes",
+    products:[
+      "Carne",
+      "Frango",
+      "Linguiça",
+      "Salsicha",
+      "Hambúrguer"
+    ]
+  },
 
-  if(!nome){
-    alert("Digite o nome do item.");
-    return;
+  {
+    name:"Padaria",
+    products:[
+      "Bisnaguinha",
+      "Pão de forma",
+      "Requeijão",
+      "Manteiga",
+      "Bolo"
+    ]
+  },
+
+  {
+    name:"Doces e geladeira",
+    products:[
+      "Leite condensado",
+      "Creme de leite",
+      "Gelatina",
+      "Goiabada",
+      "Bolacha de maisena",
+      "Bolacha rosquinha",
+      "Pipoca",
+      "Maionese",
+      "Ketchup",
+      "Danone"
+    ]
+  },
+
+  {
+    name:"Ovos",
+    products:[
+      "Ovos"
+    ]
+  },
+
+  {
+    name:"Limpeza",
+    products:[
+      "Papel higiênico",
+      "Sabão em pó",
+      "Detergente",
+      "Sabonete líquido banheiro",
+      "Cheirinho para banheiro",
+      "Negócio de privada",
+      "Saco de lixo",
+      "Cândida",
+      "Desinfetante",
+      "Amaciante",
+      "Bombril",
+      "Veja",
+      "Papel toalha"
+    ]
+  },
+
+  {
+    name:"Higiene",
+    products:[
+      "Sabonete",
+      "Shampoo",
+      "Prestobarba",
+      "Lenço umedecido",
+      "Sabonete líquido granado",
+      "Pasta de dente",
+      "Fio dental",
+      "Escova de dente",
+      "Cotonete",
+      "Enxaguante bucal",
+      "Desodorante"
+    ]
+  },
+
+  {
+    name:"Congelados",
+    products:[
+      "Sorvete",
+      "Lasanha"
+    ]
   }
 
-  compras.push({nome,categoria,quantidade,preco,data,comprado:false});
-  salvar();
+];
 
-  document.getElementById("nome").value="";
-  document.getElementById("quantidade").value=1;
-  document.getElementById("preco").value="";
-  document.getElementById("data").value="";
 
-  atualizar();
-}
+const HORTI = [
 
-function adicionarFaltando(){
-  let item = document.getElementById("faltandoInput").value;
+  {
+    name:"Verduras e legumes",
+    products:[
+      "Tomate",
+      "Cebola",
+      "Alho",
+      "Pimentão",
+      "Pepino",
+      "Coentro",
+      "Repolho",
+      "Batata",
+      "Cenoura",
+      "Brócolis"
+    ]
+  },
 
-  if(!item){
-    alert("Digite o que está faltando.");
-    return;
+  {
+    name:"Frutas",
+    products:[
+      "Melancia",
+      "Laranja",
+      "Manga",
+      "Melão",
+      "Maçã",
+      "Pera",
+      "Uva",
+      "Banana",
+      "Limão"
+    ]
+  },
+
+  {
+    name:"Outros",
+    products:[
+      "Ovo de codorna"
+    ]
   }
 
-  faltando.push(item);
-  document.getElementById("faltandoInput").value="";
-  salvar();
-  atualizar();
+];
+
+
+let data = JSON.parse(
+  localStorage.getItem("MercadoAnotar")
+) || {
+
+  stock:{},
+
+  buyMarket:{},
+
+  buyHorti:{},
+
+  temporaryMarket:[],
+
+  temporaryHorti:[],
+
+  reminders:[],
+
+  history:[]
+
+};
+
+
+function save(){
+
+  localStorage.setItem(
+    "MercadoAnotar",
+    JSON.stringify(data)
+  );
+
 }
 
-function removerFaltando(index){
-  faltando.splice(index,1);
-  salvar();
-  atualizar();
-}
 
-function marcarComprado(index){
-  compras[index].comprado = !compras[index].comprado;
-  salvar();
-  atualizar();
-}
+function openPage(page){
 
-function editarPreco(index, valor){
-  compras[index].preco = Number(valor) || 0;
-  salvar();
-  atualizarResumo();
-}
+  document
+    .querySelectorAll(".container > section")
+    .forEach(section=>{
+      section.classList.add("hidden");
+    });
 
-function excluirItem(index){
-  if(confirm("Excluir esse item?")){
-    compras.splice(index,1);
-    salvar();
-    atualizar();
+  document
+    .getElementById(page)
+    .classList.remove("hidden");
+
+  if(page==="mercado"){
+    showMarketMode("estoque");
   }
-}
 
-function atualizarResumo(){
-  let total = compras.reduce((s,item)=>s + (item.preco * item.quantidade),0);
-  document.getElementById("total").innerText = dinheiro(total);
-  document.getElementById("qtdItens").innerText = compras.length;
-}
-
-function atualizarFaltando(){
-  let lista = document.getElementById("listaFaltando");
-  lista.innerHTML = "";
-
-  if(faltando.length === 0){
-    lista.innerHTML = "<p style='text-align:center;color:#8a4300;'>Nada anotado ainda.</p>";
-    return;
+  if(page==="hortifruti"){
+    showHortiMode("estoque");
   }
 
-  faltando.forEach((item,index)=>{
-    lista.innerHTML += `
-      <div class="faltando-item">
-        <span>⚠️ ${item}</span>
-        <button class="delete" onclick="removerFaltando(${index})">x</button>
-      </div>
+  if(page==="lembretes"){
+    renderReminders();
+  }
+
+  if(page==="historico"){
+    renderHistory();
+  }
+
+}
+
+
+function renderCategories(categories, mode, type){
+
+  let html="";
+
+  categories.forEach(category=>{
+
+    html+=`
+      <div class="category">
+
+        <div class="category-title">
+          ${category.name}
+        </div>
     `;
-  });
-}
 
-function atualizarCompras(){
-  let lista = document.getElementById("listaCompras");
-  lista.innerHTML = "";
+    category.products.forEach(product=>{
 
-  if(compras.length === 0){
-    lista.innerHTML = "<p style='text-align:center;color:#8a4300;'>Sua lista está vazia.</p>";
-    return;
-  }
+      const key=type+"_"+product;
 
-  let agrupadas = {};
+      const stock=data.stock[key] || 0;
 
-  compras.forEach((item,index)=>{
-    if(!agrupadas[item.categoria]){
-      agrupadas[item.categoria] = [];
-    }
-    agrupadas[item.categoria].push({...item,index});
-  });
+      if(mode==="estoque"){
 
-  Object.keys(agrupadas).forEach(categoria=>{
-    lista.innerHTML += `<div class="categoria">${categoria}</div>`;
+        html+=`
 
-    agrupadas[categoria].forEach(item=>{
-      lista.innerHTML += `
-        <div class="linha ${item.comprado ? "comprado" : ""}">
-          <input class="check" type="checkbox" ${item.comprado ? "checked" : ""} onchange="marcarComprado(${item.index})">
+          <div class="product">
 
-          <div>
-            <div class="nome-item">${item.nome}</div>
-            <div class="info">Qtd: ${item.quantidade} | Total: ${dinheiro(item.preco * item.quantidade)} | ${item.data || "Sem data"}</div>
+            <div class="product-top">
+
+              <label>${product}</label>
+
+            </div>
+
+            <div class="stock-row">
+
+              <span>Já tem:</span>
+
+              <input
+                type="number"
+                min="0"
+                value="${stock}"
+                onchange="updateStock('${key}',this.value)"
+                placeholder="0"
+              >
+
+              <span>un.</span>
+
+            </div>
+
           </div>
 
-          <input class="preco-editavel" type="number" value="${item.preco}" onchange="editarPreco(${item.index}, this.value)">
+        `;
 
-          <button class="delete" onclick="excluirItem(${item.index})">x</button>
-        </div>
-      `;
+      }else{
+
+        const selected=data[type==="mercado" ? "buyMarket":"buyHorti"][key];
+
+        html+=`
+
+          <div class="product">
+
+            <div class="product-top">
+
+              <input
+                type="checkbox"
+                ${selected ? "checked":""}
+                onchange="toggleBuy('${type}','${key}')"
+              >
+
+              <label>${product}</label>
+
+            </div>
+
+            ${
+              selected
+              ?
+              `
+
+              <div class="buy-row">
+
+                <input
+                  class="qty"
+                  type="number"
+                  min="1"
+                  value="${selected.qty || 1}"
+                  onchange="updateBuy('${type}','${key}','qty',this.value)"
+                  placeholder="Qtd"
+                >
+
+                <input
+                  class="price"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="${selected.price || ""}"
+                  onchange="updateBuy('${type}','${key}','price',this.value)"
+                  placeholder="Preço hoje"
+                >
+
+              </div>
+
+              `
+              :
+              ""
+            }
+
+          </div>
+
+        `;
+
+      }
+
     });
+
+    html+=`</div>`;
+
   });
+
+
+  return html;
+
 }
 
-function atualizar(){
-  atualizarResumo();
-  atualizarFaltando();
-  atualizarCompras();
+
+function showMarketMode(mode){
+
+  document
+    .getElementById("marketStockBtn")
+    .classList.toggle("active",mode==="estoque");
+
+  document
+    .getElementById("marketBuyBtn")
+    .classList.toggle("active",mode==="comprar");
+
+  let html="";
+
+  if(mode==="estoque"){
+
+    html+=`
+      <div class="notice">
+        💡 Aqui você coloca quanto ainda tem em casa.
+        Exemplo: se você tem 2 pacotes de arroz, coloque 2.
+      </div>
+    `;
+
+    html+=renderCategories(MARKET,"estoque","mercado");
+
+  }else{
+
+    html+=`
+      <div class="notice">
+        💡 Marque o que você vai comprar.
+        O preço colocado aqui vale somente para esta compra.
+      </div>
+    `;
+
+    html+=renderCategories(MARKET,"comprar","mercado");
+
+    html+=`
+
+      <div class="card">
+
+        <h3>➕ Adicionar produto</h3>
+
+        <p>
+          Use para algo que você não costuma comprar,
+          somente nesta compra.
+        </p>
+
+        <div class="add-box">
+
+          <input
+            id="newMarketProduct"
+            type="text"
+            placeholder="Nome do produto"
+          >
+
+          <button onclick="addTemporary('mercado')">
+            Adicionar
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+    html+=renderTemporary("mercado");
+
+    html+=`
+
+      <button
+        class="btn"
+        onclick="finishPurchase('mercado')"
+      >
+        ✅ Finalizar compra do mercado
+      </button>
+
+    `;
+
+  }
+
+  document
+    .getElementById("marketContent")
+    .innerHTML=html;
+
 }
 
-atualizar();
+
+function showHortiMode(mode){
+
+  document
+    .getElementById("hortiStockBtn")
+    .classList.toggle("active",mode==="estoque");
+
+  document
+    .getElementById("hortiBuyBtn")
+    .classList.toggle("active",mode==="comprar");
+
+  let html="";
+
+  if(mode==="estoque"){
+
+    html+=`
+      <div class="notice">
+        💡 Informe quanto você ainda tem em casa.
+      </div>
+    `;
+
+    html+=renderCategories(HORTI,"estoque","hortifruti");
+
+  }else{
+
+    html+=`
+      <div class="notice">
+        💡 Marque os produtos que você quer comprar.
+        O preço é registrado somente nesta compra.
+      </div>
+    `;
+
+    html+=renderCategories(HORTI,"comprar","hortifruti");
+
+    html+=`
+
+      <div class="card">
+
+        <h3>➕ Adicionar produto</h3>
+
+        <p>
+          Adicione algo fora da lista fixa apenas para esta compra.
+        </p>
+
+        <div class="add-box">
+
+          <input
+            id="newHortiProduct"
+            type="text"
+            placeholder="Nome do produto"
+          >
+
+          <button onclick="addTemporary('hortifruti')">
+            Adicionar
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+    html+=renderTemporary("hortifruti");
+
+    html+=`
+
+      <button
+        class="btn"
+        onclick="finishPurchase('hortifruti')"
+      >
+        ✅ Finalizar compra do hortifruti
+      </button>
+
+    `;
+
+  }
+
+  document
+    .getElementById("hortiContent")
+    .innerHTML=html;
+
+}
+
+
+function updateStock(key,value){
+
+  data.stock[key]=Number(value)||0;
+
+  save();
+
+}
+
+
+function toggleBuy(type,key){
+
+  const target=
+    type==="mercado"
+    ?
+    "buyMarket"
+    :
+    "buyHorti";
+
+  if(data[target][key]){
+
+    delete data[target][key];
+
+  }else{
+
+    data[target][key]={
+      qty:1,
+      price:0
+    };
+
+  }
+
+  save();
+
+  if(type==="mercado"){
+    showMarketMode("comprar");
+  }else{
+    showHortiMode("comprar");
+  }
+
+}
+
+
+function updateBuy(type,key,field,value){
+
+  const target=
+    type==="mercado"
+    ?
+    "buyMarket"
+    :
+    "buyHorti";
+
+  if(!data[target][key]){
+    return;
+  }
+
+  data[target][key][field]=Number(value)||0;
+
+  save();
+
+}
+
+
+function addTemporary(type){
+
+  const id=
+    type==="mercado"
+    ?
+    "newMarketProduct"
+    :
+    "newHortiProduct";
+
+  const input=document.getElementById(id);
+
+  const name=input.value.trim();
+
+  if(!name){
+    alert("Digite o nome do produto.");
+    return;
+  }
+
+  const list=
+    type==="mercado"
+    ?
+    data.temporaryMarket
+    :
+    data.temporaryHorti;
+
+  list.push({
+    name:name,
+    qty:1,
+    price:0
+  });
+
+  input.value="";
+
+  save();
+
+  if(type==="mercado"){
+    showMarketMode("comprar");
+  }else{
+    showHortiMode("comprar");
+  }
+
+}
+
+
+function renderTemporary(type){
+
+  const list=
+    type==="mercado"
+    ?
+    data.temporaryMarket
+    :
+    data.temporaryHorti;
+
+  if(list.length===0){
+    return "";
+  }
+
+  let html=`
+
+    <div class="card">
+
+      <h3>📌 Produtos adicionados nesta compra</h3>
+
+  `;
+
+  list.forEach((item,index)=>{
+
+    html+=`
+
+      <div class="product">
+
+        <div class="product-top">
+
+          <label>${escapeHTML(item.name)}</label>
+
+          <button
+            class="delete"
+            onclick="removeTemporary('${type}',${index})"
+          >
+            🗑️
+          </button>
+
+        </div>
+
+        <div class="buy-row">
+
+          <input
+            class="qty"
+            type="number"
+            min="1"
+            value="${item.qty}"
+            onchange="updateTemporary('${type}',${index},'qty',this.value)"
+          >
+
+          <input
+            class="price"
+            type="number"
+            min="0"
+            step="0.01"
+            value="${item.price || ""}"
+            onchange="updateTemporary('${type}',${index},'price',this.value)"
+            placeholder="Preço hoje"
+          >
+
+        </div>
+
+      </div>
+
+    `;
+
+  });
+
+  html+=`</div>`;
+
+  return html;
+
+}
+
+
+function updateTemporary(type,index,field,value){
+
+  const list=
+    type==="mercado"
+    ?
+    data.temporaryMarket
+    :
+    data.temporaryHorti;
+
+  list[index][field]=Number(value)||0;
+
+  save();
+
+}
+
+
+function removeTemporary(type,index){
+
+  const list=
+    type==="mercado"
+    ?
+    data.temporaryMarket
+    :
+    data.temporaryHorti;
+
+  list.splice(index,1);
+
+  save();
+
+  if(type==="mercado"){
+    showMarketMode("comprar");
+  }else{
+    showHortiMode("comprar");
+  }
+
+}
+
+
+function finishPurchase(type){
+
+  const target=
+    type==="mercado"
+    ?
+    "buyMarket"
+    :
+    "buyHorti";
+
+  const selected=data[target];
+
+  const temporary=
+    type==="mercado"
+    ?
+    data.temporaryMarket
+    :
+    data.temporaryHorti;
+
+  let total=0;
+
+  let items=[];
+
+  Object.keys(selected).forEach(key=>{
+
+    const item=selected[key];
+
+    const qty=Number(item.qty)||0;
+
+    const price=Number(item.price)||0;
+
+    total+=qty*price;
+
+    items.push({
+      name:key.replace(type+"_",""),
+      qty:qty,
+      price:price
+    });
+
+    if(!data.stock[key]){
+      data.stock[key]=0;
+    }
+
+    data.stock[key]+=qty;
+
+  });
+
+
+  temporary.forEach(item=>{
+
+    total+=(Number(item.qty)||0)*(Number(item.price)||0);
+
+    items.push({
+      name:item.name,
+      qty:Number(item.qty)||0,
+      price:Number(item.price)||0
+    });
+
+  });
+
+
+  if(items.length===0){
+
+    alert("Você ainda não selecionou nenhum produto.");
+
+    return;
+
+  }
+
+
+  data.history.unshift({
+
+    date:new Date().toLocaleString("pt-BR"),
+
+    type:type==="mercado"
+      ?
+      "Mercado"
+      :
+      "Hortifruti",
+
+    items:items,
+
+    total:total
+
+  });
+
+
+  if(type==="mercado"){
+
+    data.buyMarket={};
+
+    data.temporaryMarket=[];
+
+  }else{
+
+    data.buyHorti={};
+
+    data.temporaryHorti=[];
+
+  }
+
+
+  save();
+
+  alert(
+    "Compra finalizada! Total: R$ "+
+    total.toFixed(2).replace(".",",")
+  );
+
+  openPage("historico");
+
+}
+
+
+function addReminder(){
+
+  const input=document.getElementById("reminderInput");
+
+  const text=input.value.trim();
+
+  if(!text){
+    alert("Digite um lembrete.");
+    return;
+  }
+
+  data.reminders.push({
+    text:text,
+    done:false
+  });
+
+  input.value="";
+
+  save();
+
+  renderReminders();
+
+}
+
+
+function renderReminders(){
+
+  const box=document.getElementById("remindersList");
+
+  if(data.reminders.length===0){
+
+    box.innerHTML=`
+      <div class="empty">
+        📝 Nenhum lembrete por enquanto.
+      </div>
+    `;
+
+    return;
+
+  }
+
+
+  box.innerHTML=data.reminders.map((item,index)=>`
+
+    <div class="reminder ${item.done ? "done":""}">
+
+      <input
+        type="checkbox"
+        ${item.done ? "checked":""}
+        onchange="toggleReminder(${index})"
+      >
+
+      <span>${escapeHTML(item.text)}</span>
+
+      <button
+        class="delete"
+        onclick="deleteReminder(${index})"
+      >
+        🗑️
+      </button>
+
+    </div>
+
+  `).join("");
+
+}
+
+
+function toggleReminder(index){
+
+  data.reminders[index].done=
+    !data.reminders[index].done;
+
+  save();
+
+  renderReminders();
+
+}
+
+
+function deleteReminder(index){
+
+  data.reminders.splice(index,1);
+
+  save();
+
+  renderReminders();
+
+}
+
+
+function renderHistory(){
+
+  const box=document.getElementById("historyList");
+
+  if(data.history.length===0){
+
+    box.innerHTML=`
+      <div class="empty">
+        📚 Nenhuma compra registrada ainda.
+      </div>
+    `;
+
+    return;
+
+  }
+
+
+  box.innerHTML=data.history.map(item=>`
+
+    <div class="history-item">
+
+      <strong>
+        ${item.type}
+      </strong>
+
+      <small>
+        ${item.date}
+      </small>
+
+      <div style="margin-top:10px;">
+
+        ${item.items.map(product=>`
+
+          <div style="font-size:13px;margin-top:5px;">
+            • ${escapeHTML(product.name)}
+            — ${product.qty} un.
+            — R$ ${Number(product.price).toFixed(2).replace(".",",")}
+          </div>
+
+        `).join("")}
+
+      </div>
+
+      <div class="total-box">
+
+        <strong>
+          Total: R$ ${Number(item.total).toFixed(2).replace(".",",")}
+        </strong>
+
+      </div>
+
+    </div>
+
+  `).join("");
+
+}
+
+
+function escapeHTML(text){
+
+  return String(text)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+
+openPage("home");
+
 </script>
 
 </body>
